@@ -1,0 +1,107 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telnet Monitoring</title>
+    <link rel="stylesheet" href="css/telnet.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+        <br>
+        <h2>Мониторинг</h2>
+
+        <div class="navigation">
+            <a href="dashboard.html" class="nav-button">Home</a>
+            <a href="ping.html" class="nav-button">Ping</a>
+            <a href="telnet.html" class="nav-button">Telnet</a>
+            <a href="user.html" class="nav-button admin-only">User</a>
+        </div>
+    </aside>
+
+    <main class="dashboard-content">
+        <div class="container">
+
+            <header class="page-header">
+                <div>
+                    <h1>Telnet мониторинг</h1>
+                    <p>Проверка доступности серверов через TCP</p>
+                </div>
+                <span class="header-icon">🌐</span>
+            </header>
+
+            <section class="panel admin-only">
+                <h2>Добавить Telnet-сервер</h2>
+
+                <div class="form">
+                    <input type="text" id="telnetName"
+                           placeholder="Имя сервера" required>
+
+                    <input type="text" id="hostAddress"
+                           placeholder="IP-адрес или домен" required>
+
+                    <input type="number" id="telnetPort"
+                           placeholder="Порт (например, 23)"
+                           min="1" max="65535" required>
+
+                    <button id="addButton" class="primary-button">
+                        Добавить сервер
+                    </button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="table-header">
+                    <div>
+                        <h2>Список Telnet-серверов</h2>
+                        <p>Текущий статус подключений</p>
+                    </div>
+
+                    <button id="checkAllButton"
+                            class="check-all-button">
+                        Проверить все
+                    </button>
+                </div>
+
+                <p id="message" class="message"></p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Имя Telnet</th>
+                            <th>Telnet-адрес</th>
+                            <th>Статус</th>
+                            <th>Обновление</th>
+                            <th>Время ответа</th>
+                            <th>Последняя проверка</th>
+                            <th class="admin-only-column">Действия</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="telnetTable">
+                        <tr>
+                            <td colspan="8" class="empty">
+                                Загрузка серверов...
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+</div>
+
+<script src="js/role-ui.js"></script>
+<script src="js/telnet.js"></script>
+
+</body>
+</html>

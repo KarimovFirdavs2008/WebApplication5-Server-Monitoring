@@ -1,0 +1,82 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — WebApplication5</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Мониторинг</div>
+    <nav>
+        <button id="logoutButton" class="logout-button">Выйти</button>
+    </nav>
+</header>
+
+<main class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+        <h2>Личный кабинет</h2>
+
+        <p>
+            Добро пожаловать,
+            <strong id="currentUsername"></strong>!
+        </p>
+
+        <p>
+            Ваша роль:
+            <span id="currentRole" class="role"></span>
+        </p>
+
+        <nav class="navigation">
+            <a href="dashboard.html" class="nav-button">Home</a>
+            <a href="ping.html" class="nav-button">Ping</a>
+            <a href="telnet.html" class="nav-button">Telnet</a>
+            <a href="user.html" class="nav-button admin-only">Пользователи</a>
+        </nav>
+    </aside>
+
+    <section class="dashboard-content">
+        <h2>Общая статистика</h2>
+
+        <div class="stats-container">
+
+            <div class="stats-card">
+                <h3>Ping</h3>
+                <p>Всего хостов: <strong id="pingTotal">0</strong></p>
+                <p class="active">Работает: <strong id="pingActive">0</strong></p>
+                <p class="inactive">Не работает: <strong id="pingInactive">0</strong></p>
+            </div>
+
+            <div class="stats-card">
+                <h3>Telnet</h3>
+                <p>Всего хостов: <strong id="telnetTotal">0</strong></p>
+                <p class="active">Работает: <strong id="telnetActive">0</strong></p>
+                <p class="inactive">Не работает: <strong id="telnetInactive">0</strong></p>
+            </div>
+
+            <div class="stats-card admin-only" id="usersStatsCard">
+                <h3>Пользователи</h3>
+                <p>Всего пользователей: <strong id="usersTotal">0</strong></p>
+                <p class="active">Активные: <strong id="usersActive">0</strong></p>
+                <p class="inactive">Неактивные: <strong id="usersInactive">0</strong></p>
+            </div>
+
+        </div>
+
+        <div class="dashboard-update">
+            <p id="statsMessage">Загрузка статистики...</p>
+        </div>
+    </section>
+
+</main>
+
+<script src="/js/auth.js"></script>
+<script src="/js/dashboard.js"></script>
+<script src="/js/role-ui.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+﻿.idea/
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.log
+appsettings.Development.json
+.env
+.env.*
+.DS_Store
+Thumbs.db

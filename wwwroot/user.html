@@ -1,0 +1,110 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — WebApplication5</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Мониторинг</div>
+    <nav>
+        <button id="logoutButton" class="logout-button">Выйти</button>
+    </nav>
+</header>
+
+<main>
+    <section class="dashboard">
+        <div class="dashboard-card">
+            <h2>Админка</h2>
+            <p>Добро пожаловать, <strong id="currentUsername"></strong>!</p>
+            <p>Ваша роль: <span id="currentRole" class="role"></span></p><br>
+            <div class="navigation">
+                <a href="dashboard.html" class="nav-button">Home</a>
+                <a href="ping.html" class="nav-button">Ping</a>
+                <a href="telnet.html" class="nav-button">Telnet</a>
+                <a href="user.html" class="nav-button">User</a>
+            </div>
+        </div>
+
+        <section id="usersPanel" class="users-panel hidden">
+            <h2>Управление пользователями</h2>
+
+            <div class="user-form-card">
+                <h3 id="userFormTitle">Создать пользователя</h3>
+
+                <form id="userForm">
+                    <label for="newUsername">Имя пользователя</label>
+                    <input id="newUsername" type="text"
+                           maxlength="50" required>
+
+                    <label for="newPassword">Пароль</label>
+                    <input id="newPassword" type="password"
+                           minlength="2">
+
+                    <div class="user-actions">
+                        <button type="submit" id="saveUserButton">
+                            Создать пользователя
+                        </button>
+
+                        <button type="button" id="cancelEditButton"
+                                class="secondary-button hidden">
+                            Отменить
+                        </button>
+                    </div>
+                </form>
+
+                <p id="userMessage"></p>
+            </div>
+
+            <div class="user-search">
+                <h3>Поиск пользователя </h3>
+
+                <div class="search-row">
+                    <input
+                            type="text"
+                            id="searchUserId"
+                            placeholder="Поиск по ID или имени пользователя">
+
+                    <button type="button" id="searchUserButton">
+                        Найти
+                    </button>
+
+                    <button type="button" id="showAllUsersButton"
+                            class="secondary-button">
+                        Показать всех
+                    </button>
+                </div>
+            </div>
+
+            <h3>Список пользователей</h3>
+
+            <div class="table-wrapper">
+                <table class="users-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Имя пользователя</th>
+                        <th>Роль</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="usersTableBody"></tbody>
+                </table>
+            </div>
+
+            <p id="selectedUserInfo">Пользователь не выбран.</p>
+        </section>
+
+        <p id="accessMessage"></p>
+    </section>
+</main>
+<script src="/js/auth.js"></script>
+<script src="/js/user.js"></script>
+</body>
+</html>

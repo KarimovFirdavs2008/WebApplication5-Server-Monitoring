@@ -1,0 +1,683 @@
+﻿
+/* ========================================
+   1. ОСНОВНЫЕ НАСТРОЙКИ
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --dark: #111827;
+    --background: #f3f6fc;
+    --white: #ffffff;
+    --text: #172033;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --radius: 14px;
+    --shadow: 0 5px 20px rgba(15, 23, 42, 0.07);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* ========================================
+   2. ВЕРХНЯЯ ПАНЕЛЬ
+======================================== */
+
+.header {
+    min-height: 75px;
+    background: var(--dark);
+    color: white;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 8%;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+}
+
+.header nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+/* ========================================
+   3. КНОПКИ
+======================================== */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+form button,
+.logout-button,
+.users-panel button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+}
+
+form button:hover,
+.users-panel button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.logout-button {
+    background: var(--danger);
+    min-width: 95px;
+    margin: 0;
+}
+
+.logout-button:hover {
+    background: #b91c1c;
+}
+
+/* ========================================
+   4. ГЛАВНАЯ СТРАНИЦА
+======================================== */
+
+.hero {
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    background: linear-gradient(120deg, #172554, #2563eb);
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    color: #bfdbfe;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin: 20px 0;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.main-button {
+    display: inline-block;
+    padding: 14px 28px;
+    background: white;
+    color: var(--primary);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.main-button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+/* ========================================
+   5. АВТОРИЗАЦИЯ
+======================================== */
+
+.auth-section {
+    min-height: calc(100vh - 75px);
+    padding: 60px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.auth-card h2 {
+    margin-bottom: 12px;
+    font-size: 27px;
+}
+
+.auth-card > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+form label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+form input,
+.user-form-card input,
+.user-search input {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+
+    font-size: 15px;
+    background: white;
+    transition: 0.2s;
+}
+
+form input:focus,
+.user-form-card input:focus,
+.user-search input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+form button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+}
+
+.switch-text {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.switch-text button {
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* ========================================
+   6. ОБЩИЕ СТИЛИ ЛИЧНОГО КАБИНЕТА
+======================================== */
+
+.dashboard {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 35px;
+
+    padding: 30px 20px 70px;
+}
+
+.dashboard-card {
+    width: 100%;
+    max-width: 300px;
+    flex-shrink: 0;
+
+    padding: 30px;
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.dashboard-card h2 {
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    margin-top: 15px;
+}
+
+.role {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* ========================================
+   7. НАВИГАЦИЯ
+======================================== */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    width: 100%;
+    
+}
+
+.nav-button {
+    display: block;
+    width: 100%;
+    padding: 13px 20px;
+
+    background: var(--primary);
+    color: white;
+
+    text-decoration: none;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+
+    border-radius: 9px;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.18);
+
+    transition: 0.25s;
+}
+
+.nav-button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(37, 99, 235, 0.25);
+}
+
+.nav-button:active {
+    transform: scale(0.97);
+}
+
+/* ========================================
+   8. DASHBOARD — НОВАЯ СТРУКТУРА
+======================================== */
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 35px;
+
+    padding: 30px 20px;
+    min-height: calc(100vh - 75px);
+    background: var(--background);
+}
+
+.dashboard-sidebar {
+    background: white;
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.dashboard-sidebar h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.dashboard-sidebar p {
+    margin-top: 15px;
+}
+
+.dashboard-sidebar .navigation {
+    max-width: 100%;
+    margin: 35px 0 0;
+}
+
+.dashboard-content {
+    min-width: 0;
+    background: white;
+    padding: 35px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.dashboard-content h2 {
+    font-size: 27px;
+    margin-bottom: 30px;
+}
+
+/* ========================================
+   9. КАРТОЧКИ СТАТИСТИКИ
+======================================== */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.stats-card {
+    min-width: 0;
+    padding: 25px;
+
+    background: #f8faff;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+
+    transition: 0.25s;
+}
+
+.stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+}
+
+.stats-card h3 {
+    text-align: center;
+    font-size: 23px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--primary);
+}
+
+.stats-card p {
+    font-size: 16px;
+    margin: 13px 0;
+}
+
+.stats-card .active {
+    color: var(--success);
+}
+
+.stats-card .inactive {
+    color: var(--danger);
+}
+
+.dashboard-update {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f8faff;
+    border-radius: 10px;
+    color: var(--muted);
+}
+
+#statsMessage {
+    margin-top: 5px;
+}
+
+/* ========================================
+   10. УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ
+======================================== */
+
+.users-panel {
+    width: 100%;
+    max-width: 1100px;
+
+    padding: 30px;
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.users-panel h2 {
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+.user-form-card,
+.user-search {
+    padding: 22px;
+    margin-bottom: 25px;
+
+    background: #f8faff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.user-form-card h3,
+.user-search h3 {
+    margin-bottom: 15px;
+}
+
+.user-form-card input,
+.user-search input {
+    margin: 8px 0 15px;
+}
+
+.user-actions,
+.search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.users-panel button {
+    padding: 11px 16px;
+}
+
+.users-panel .secondary-button {
+    background: #64748b;
+}
+
+.users-panel .secondary-button:hover {
+    background: #475569;
+}
+
+.users-panel .delete-user-button {
+    background: var(--danger);
+    margin: 3px;
+}
+
+.users-panel .delete-user-button:hover {
+    background: #b91c1c;
+}
+
+.users-panel .edit-user-button {
+    background: var(--primary);
+    margin: 3px;
+}
+
+/* ========================================
+   11. ТАБЛИЦА ПОЛЬЗОВАТЕЛЕЙ
+======================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+}
+
+.users-table th,
+.users-table td {
+    padding: 14px;
+    border: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.users-table th {
+    background: #eef2ff;
+    font-weight: bold;
+}
+
+.users-table tbody tr {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.users-table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.users-table tbody tr.selected-row {
+    background: #dbeafe;
+}
+
+#userMessage {
+    margin-top: 12px;
+}
+
+#selectedUserInfo {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* ========================================
+   12. ДОПОЛНИТЕЛЬНЫЕ ЭЛЕМЕНТЫ
+======================================== */
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ========================================
+   13. АДАПТАЦИЯ ПОД ПЛАНШЕТЫ
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .dashboard-layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .dashboard-content {
+        padding: 22px;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   14. АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ
+======================================== */
+
+@media (max-width: 700px) {
+
+    .header {
+        padding: 12px 5%;
+        min-height: 70px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .dashboard-sidebar {
+        padding: 22px;
+    }
+
+    .dashboard-content {
+        padding: 20px;
+    }
+
+    .dashboard {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .dashboard-card {
+        max-width: 100%;
+    }
+
+    .users-panel {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .navigation {
+        max-width: 100%;
+    }
+
+    .search-row {
+        flex-direction: column;
+    }
+
+    .search-row button {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero {
+        padding: 40px 7%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .header {
+        padding: 10px 12px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .logout-button {
+        min-width: auto;
+        padding: 10px 13px;
+    }
+
+    .stats-card {
+        padding: 18px;
+    }
+}
+.role-user-button {
+    background: #7c3aed;
+    color: white;
+}
+
+.role-user-button:hover {
+    background: #6d28d9;
+}
